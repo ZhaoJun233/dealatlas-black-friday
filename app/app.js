@@ -88,7 +88,10 @@ const SORTERS = {
 function render() {
   const shown = DEALS.filter(matches).sort(SORTERS[state.sort]);
   grid.replaceChildren(...shown.map(dealCard));
-  resultCount.textContent = `${shown.length} of ${DEALS.length} deals`;
+  const totalSave = shown.reduce((sum, d) => sum + savings(d), 0);
+  resultCount.textContent = shown.length
+    ? `${shown.length} of ${DEALS.length} deals · ${money(totalSave)} in total savings`
+    : `0 of ${DEALS.length} deals`;
   emptyBox.hidden = shown.length !== 0;
 }
 
